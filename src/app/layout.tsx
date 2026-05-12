@@ -1,4 +1,5 @@
 import Link from "next/link";
+import style from "./layout.module.css";
 
 export default function RootLayout({
   children,
@@ -8,12 +9,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <header>
-          <Link href={"/"}>Home</Link> &nbsp;&nbsp;
-          <Link href={"/search"}>Search</Link>&nbsp;&nbsp;
-          <Link href={"/sale/1"}>1번 상품</Link>&nbsp;&nbsp;
-        </header>
-        {children}
+        <div className={style.container}>
+          <header>
+            <Link href="/">베리 마켓</Link>
+          </header>
+          &nbsp;
+          <main>{children}</main>
+          &nbsp;
+          <footer>&copy; 2026 베리 마켓 All right reseved</footer>
+        </div>
       </body>
     </html>
   );
